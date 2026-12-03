@@ -212,7 +212,10 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
   }
 
   function resetBuilder() {
-    selectProduct(state.productId);
+    state.toppings = [];
+    state.quantity = 1;
+    renderOptions();
+    updateSummary();
   }
 
   function getItemPrice(base, toppings) {
