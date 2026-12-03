@@ -1,4 +1,8 @@
 const eventRules = {
+  christmas_hero_cta_click: {},
+  christmas_order_started: {},
+  christmas_wholesale_click: {},
+  christmas_whatsapp_click: {},
   base_selected: {
     base: (value) => value === 'chamoy' || value === 'chocolate',
   },

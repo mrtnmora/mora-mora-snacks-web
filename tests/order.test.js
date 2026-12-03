@@ -56,7 +56,8 @@ test('WhatsApp message omits the customer name when blank', () => {
   ];
 
   const message = buildWhatsAppMessage(items, '');
-  assert.ok(message.includes('Total estimado: $280'));
+  assert.ok(message.includes('confirmar el precio'));
+  assert.ok(!message.includes('$'));
   assert.ok(!message.includes('Nombre:'));
 });
 
