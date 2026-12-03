@@ -8,7 +8,21 @@ import {
   getOrderTotal,
   normalizeToppings,
   buildWhatsAppMessage,
+  restoreOrder,
 } from '../src/lib/order.js';
+
+test('restores only valid product selections without customer information', () => {
+  const order = restoreOrder([
+    { productId: 'apple', base: 'chamoy', flavor: 'Mango', toppings: ['Gomitas'], quantity: 2, customer: 'Ana' },
+    { productId: 'grapes-chamoy', base: 'chocolate', flavor: 'Mango', quantity: 1 },
+    { productId: 'unknown', quantity: 2 },
+    { productId: 'apple', base: 'chocolate', flavor: 'Blanco', toppings: [], quantity: -1 },
+  ]);
+  assert.equal(order.length, 1);
+  assert.equal(order[0].quantity, 2);
+  assert.equal('customer' in order[0], false);
+  assert.deepEqual(restoreOrder(null), []);
+});
 
 test('base prices are defined for both product types', () => {
   assert.equal(BASE_PRICES.chamoy, 35);

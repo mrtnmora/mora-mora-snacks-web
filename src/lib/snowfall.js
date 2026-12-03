@@ -5,6 +5,7 @@ export function startSnowfall(canvas) {
   if (!context) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const container = canvas.parentElement;
+  const orderSection = document.querySelector('#arma');
   let flakes = [];
   let width = 0;
   let height = 0;
@@ -65,6 +66,13 @@ export function startSnowfall(canvas) {
         context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
         context.fillStyle = `rgba(255, 255, 255, ${flake.alpha})`;
         context.fill();
+      }
+      if (orderSection) {
+        const orderBounds = orderSection.getBoundingClientRect();
+        const canvasBounds = canvas.getBoundingClientRect();
+        const top = Math.max(0, orderBounds.top - canvasBounds.top);
+        const bottom = Math.min(height, orderBounds.bottom - canvasBounds.top);
+        if (bottom > top) context.clearRect(0, top, width, bottom - top);
       }
     }
     frame = requestAnimationFrame(draw);

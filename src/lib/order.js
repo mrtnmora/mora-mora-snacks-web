@@ -1,5 +1,7 @@
 import { getGrapeProduct } from '../data/orderProducts.js';
 
+const APPLE_FLAVORS = { chamoy: ['Miguelito', 'Tajin', 'Sandia', 'Mango', 'Fresa', 'Uva', 'Mora Azul', 'Pepino'], chocolate: ['Blanco', 'Obscuro'] };
+
 export const BASE_PRICES = {
   chamoy: 35,
   chocolate: 45,
@@ -38,6 +40,23 @@ export function validateConfiguredItem(item) {
   if (!product.flavors.includes(item.flavor)) throw new Error('Sabor no disponible');
   if (!Number.isInteger(item.quantity) || item.quantity < product.minimumQuantity || item.quantity > 100 || (item.quantity - product.minimumQuantity) % product.quantityStep !== 0) throw new Error('Cantidad no válida');
   return product;
+}
+
+export function restoreOrder(value) {
+  if (!Array.isArray(value)) return [];
+  return value.slice(0, 50).flatMap((item) => {
+    if (!item || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 100) return [];
+    if (item.productId === 'apple') {
+      if (!APPLE_FLAVORS[item.base]?.includes(item.flavor) || !Array.isArray(item.toppings)) return [];
+      const toppings = normalizeToppings(item.base, item.toppings);
+      if (toppings.length !== item.toppings.length) return [];
+      return [{ productId: 'apple', base: item.base, flavor: item.flavor, toppings, quantity: item.quantity }];
+    }
+    try {
+      validateConfiguredItem(item);
+      return [{ productId: item.productId, base: item.base, flavor: item.flavor, toppings: [], quantity: item.quantity }];
+    } catch { return []; }
+  });
 }
 
 export function getOrderTotal(items = []) {

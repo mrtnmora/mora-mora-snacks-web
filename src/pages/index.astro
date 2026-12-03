@@ -5,8 +5,7 @@ import { business } from '../data/business';
 import { grapeProducts } from '../data/orderProducts.js';
 import { flavorOptions, additionalToppingOptions } from '../data/products';
 const heroImage = '/images/day-of-dead.png';
-const summaryImage = '/images/apple-10.jpeg';
-const socialImages = [];
+const socialImages = ['/images/apple-24.webp', '/images/apple-25.webp', '/images/apple-21.webp', '/images/apple-18.webp', '/images/apple-15.webp', '/images/apple-12.webp'];
 const mapEmbedUrl = `https://www.google.com/maps?q=${business.mapCoordinates}&z=19&hl=es&output=embed`;
 const mapLink = business.mapsUrl;
 const catalogItems = [
@@ -23,7 +22,7 @@ const catalogItems = [
 const whatsappLink = `https://wa.me/${business.whatsapp}`;
 ---
 
-<Layout>
+<Layout title={campaign.enabled ? campaign.title : undefined} description={campaign.enabled ? campaign.description : undefined}>
   <main data-whatsapp={business.whatsapp} data-seasonal={campaign.enabled ? 'christmas' : undefined}>
     {campaign.enabled && <div class="snowfall" aria-hidden="true"><canvas class="snow-canvas"></canvas></div>}
     <header class="site-header">
@@ -45,10 +44,11 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
     <section class="families section" id="productos">
       <div class="section-intro"><p class="eyebrow">Dos formas de caer</p><h2>¿De qué<br /><em>se te antoja?</em></h2><p>La base es tu mood. El topping, tu firma.</p></div>
       <div class="family-grid">
-        <a class="family family-red" href="#arma" data-base="chamoy"><span class="family-label">&nbsp;</span><img src="/images/apple-03.webp" alt="Manzana preparada con chamoy" loading="lazy" decoding="async" /><strong>Picosita.<br />Acida.<br />Adictiva.</strong><span class="arrow">↗</span></a>
+        <a class="family family-red" href="#arma" data-base="chamoy"><span class="family-label">&nbsp;</span><img src="/images/apple-24.webp" alt="Manzana Mora Mora con chamoy y chile en polvo" width="768" height="1024" loading="lazy" decoding="async" /><strong>Picosita.<br />Ácida.<br />Adictiva.</strong><span class="arrow">↗</span></a>
         <a class="family family-green" href="#arma" data-base="chocolate"><span class="family-label">&nbsp;</span><img src="/images/apple-25.webp" alt="Manzana cubierta de chocolate con chispas" loading="lazy" decoding="async" /><strong>Dulce.<br />Crunchy.<br />Tuya.</strong><span class="arrow">↗</span></a>
       </div>
     </section>
+    {campaign.enabled && <section class="christmas-feature" aria-labelledby="christmas-feature-title"><div class="christmas-feature-art"><img src="/images/seasonal/christmas/cart.webp" alt="Ilustración navideña de una mano verde que sostiene tres adornos" width="1207" height="1303" loading="lazy" decoding="async" /></div><div class="christmas-feature-copy"><p class="eyebrow">Antojos de temporada</p><h2 id="christmas-feature-title">Ni el Grinch se resiste.</h2><p>Esta Navidad, sorprende a tus personas favoritas con algo delicioso.</p><a class="button button-red" href="#arma">Aparta tu pedido</a><p class="christmas-feature-occasions">Posadas · Regalos · Intercambios</p></div></section>}
     <section class="catalog section" id="catalogo"><div class="section-intro split"><div><p class="eyebrow">Fotos reales de Mora Mora</p><h2>TODO EL<br /><em>ANTOJO.</em></h2></div><p>Da clic o toca una foto para conocer el sabor.</p></div><div class="catalog-grid">{catalogItems.map((item, index) => <details class={index === 0 ? 'catalog-card catalog-card-first' : 'catalog-card'}><summary><img src={item.image} alt={`Manzana Mora Mora sabor ${item.name}`} loading="lazy" /><span>{item.name}</span></summary><p>{item.description}</p></details>)}</div></section>
     {campaign.enabled && <section class="occasions section"><div class="occasion-intro"><p class="eyebrow">Celebra con Mora Mora</p><h2>Los mejores momentos <em>se comparten.</em></h2><p>Ya sea para una posada, un intercambio o una reunión familiar, haz que esta Navidad tenga un toque Mora Mora.</p></div><div class="occasion-grid">{[['Posadas', 'Un antojo diferente para celebrar juntos.', 'Posada'], ['Regalos e intercambios', 'Un detalle delicioso que siempre se disfruta.', 'Regalo'], ['Reuniones familiares', 'Comparte algo especial con quienes más quieres.', 'Reunión familiar'], ['Eventos empresariales', 'Una opción original para consentir a tu equipo.', 'Evento empresarial']].map(([title, copy, occasion]) => <article><span aria-hidden="true">✳</span><h3>{title}</h3><p>{copy}</p><a href={occasion === 'Evento empresarial' ? '#mayoreo' : '#arma'} data-occasion={occasion}>{occasion === 'Evento empresarial' ? 'Cotiza tu evento' : 'Preparar pedido'} →</a></article>)}</div></section>}
     {campaign.enabled && <section class="advance"><p class="eyebrow">Una Navidad más dulce</p><h2>Aparta tus pedidos navideños.</h2><p>Organiza tus celebraciones con tiempo y disfruta de tus manzanas Mora Mora en estas fechas especiales.</p><a class="button button-dark" href="#arma">Quiero apartar mi pedido</a><small>Confirma disponibilidad y detalles por WhatsApp.</small></section>}
@@ -57,15 +57,13 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
       <div class="builder-heading"><p class="eyebrow">Tu antojo, tus reglas</p><h2>ARMA<br /><em>LA TUYA.</em></h2><p>Elige una base, ponle tu mood y mándanos tu pedido.</p></div>
       <div class="builder-layout">
         <div class="builder-steps">
-          <div class="step active"><span>01</span><div><label for="customer">DEJANOS TU NOMBRE (OPCIONAL)</label><input id="customer" type="text" placeholder="Tu nombre" autocomplete="name" maxlength="80" /></div></div>
-          <div class="step"><span>02</span><div><label>ELIGE TU PRODUCTO</label><div class="choice-row"><button type="button" class="choice selected" data-choice="product" data-value="apple">Manzanas</button>{grapeProducts.filter((product) => product.available).map((product) => <button type="button" class="choice" data-choice="product" data-value={product.id}>Uvas</button>)}</div><p id="product-details" hidden></p></div></div>
-          <div class="step apple-option"><span>03</span><div><label>ELIGE TU BASE</label><div class="choice-row"><button class="choice selected" data-choice="base" data-value="chamoy">Chamoy</button><button class="choice" data-choice="base" data-value="chocolate">Chocolate</button></div></div></div>
-          <div class="step"><span>04</span><div><label>ELIGE TU SABOR</label><div class="choice-row" id="flavors">{flavorOptions.chamoy.map((flavor, index) => <button class:list:selected={index === 0} class="choice flavor-choice" data-choice="flavor" data-value={flavor}>{flavor}</button>)}</div></div></div>
-          <div class="step apple-option"><span>05</span><div><label>TOPPINGS ADICIONALES</label><div class="choice-row" id="toppings">{additionalToppingOptions.chamoy.map((topping, index) => <button class:list:selected={index === 0} class="choice topping-choice" data-choice="additionalTopping" data-value={topping}>{topping}</button>)}</div></div></div>
-          {campaign.enabled && <div class="step"><span>✳</span><div class="seasonal-fields"><label for="occasion">OCASIÓN (OPCIONAL)</label><select id="occasion"><option value="">Sin ocasión específica</option><option>Posada</option><option>Regalo</option><option>Intercambio</option><option>Reunión familiar</option><option>Evento empresarial</option><option>Otro</option></select><label for="requested-date">FECHA SOLICITADA (OPCIONAL)</label><input id="requested-date" type="date" /><small>La fecha está sujeta a confirmación por WhatsApp.</small></div></div>}
-          <div class="step"><span>06</span><div><label>CANTIDAD</label><div class="quantity"><button type="button" id="minus" aria-label="Disminuir cantidad">−</button><strong id="quantity">1</strong><button type="button" id="plus" aria-label="Aumentar cantidad">+</button></div><button class="button button-dark add-item" id="add-item" type="button">Agregar al carrito <span>+</span></button></div></div>
+          <div class="step"><span>01</span><div><label>Elige tu producto</label><div class="choice-row"><button type="button" class="choice selected" data-choice="product" data-value="apple">Manzanas</button>{grapeProducts.filter((product) => product.available).map((product) => <button type="button" class="choice" data-choice="product" data-value={product.id}>Uvas</button>)}</div><p id="product-details" hidden></p></div></div>
+          <div class="step apple-option"><span>02</span><div><label>Elige tu base</label><div class="choice-row"><button class="choice selected" data-choice="base" data-value="chamoy">Chamoy</button><button class="choice" data-choice="base" data-value="chocolate">Chocolate</button></div></div></div>
+          <div class="step"><span>03</span><div><label>Elige tu sabor</label><div class="choice-row" id="flavors">{flavorOptions.chamoy.map((flavor, index) => <button class:list:selected={index === 0} class="choice flavor-choice" data-choice="flavor" data-value={flavor}>{flavor}</button>)}</div></div></div>
+          <div class="step apple-option"><span>04</span><div><label>Toppings adicionales</label><div class="choice-row" id="toppings">{additionalToppingOptions.chamoy.map((topping, index) => <button class:list:selected={index === 0} class="choice topping-choice" data-choice="additionalTopping" data-value={topping}>{topping}</button>)}</div></div></div>
+          <div class="step"><span>05</span><div><label>Cantidad</label><div class="quantity"><button type="button" id="minus" aria-label="Disminuir cantidad">−</button><strong id="quantity">1</strong><button type="button" id="plus" aria-label="Aumentar cantidad">+</button></div><button class="button button-dark add-item" id="add-item" type="button">Agregar al carrito <span>+</span></button></div></div>
         </div>
-        <aside class="order-summary"><p class="eyebrow">Tu carrito</p><div class="summary-apple"><img src={summaryImage} alt="Manzanas Mora Mora preparadas" loading="lazy" decoding="async" /></div><div id="summary-items" class="summary-items" aria-live="polite"></div><div class="summary-line"><span>Estimado</span><strong id="summary-total">Por confirmar</strong></div><button class="button button-red" id="order-button" disabled>Hacer pedido <span>↗</span></button><small>El precio y la disponibilidad se confirman con Mora Mora por WhatsApp.</small></aside>
+        <aside class="order-summary"><p class="eyebrow">Tu carrito</p><div id="summary-items" class="summary-items" aria-live="polite"></div><div class="summary-line"><span>Total estimado</span><strong id="summary-total">Por confirmar</strong></div><div class="checkout-details"><label for="customer">Tu nombre (opcional)</label><input id="customer" type="text" placeholder="Tu nombre" autocomplete="name" maxlength="80" />{campaign.enabled && <div class="seasonal-fields"><label for="occasion">Ocasión (opcional)</label><select id="occasion"><option value="">Sin ocasión específica</option><option>Posada</option><option>Regalo</option><option>Intercambio</option><option>Reunión familiar</option><option>Evento empresarial</option><option>Otro</option></select><label for="requested-date">Fecha solicitada (opcional)</label><input id="requested-date" type="date" /><small>La fecha está sujeta a confirmación por WhatsApp.</small></div>}</div><button class="button button-red" id="order-button" disabled>Continuar por WhatsApp <span>↗</span></button><small>El precio y la disponibilidad se confirman con Mora Mora por WhatsApp.</small></aside>
       </div>
     </section>
 
@@ -74,7 +72,9 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
 
     <section class="wholesale section" id="mayoreo"><div><p class="eyebrow">Para tu evento</p><h2>MORA MORA<br /><em>PARA TODOS.</em></h2></div><div class="wholesale-action"><strong>{business.wholesaleMinimum}<span>+</span></strong><p>{campaign.enabled ? "¿Organizas una posada o un evento? Tenemos opciones de mayoreo para compartir con todos." : "piezas para precio especial de mayoreo."} Mínimo {business.wholesaleMinimum} piezas.</p><a class="button button-dark" href="#contacto" id="wholesale-button">Cotizar mayoreo <span>↗</span></a></div></section>
 
-    <section class="social section"><div class="section-intro split"><div><p class="eyebrow">Síguenos el antojo</p><h2>MORA MORA<br /><em>EN TU FEED.</em></h2></div><a class="social-link" href={business.instagram} target="_blank" rel="noreferrer" aria-label="Seguir a Mora Mora en Instagram" title="Seguir a Mora Mora en Instagram"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="presentation"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg></span><span>@manzanasmoramora.104</span><span aria-hidden="true">↗</span></a></div><div class="social-grid">{socialImages.map((image, index) => <img src={image} alt={`Manzana Mora Mora, foto ${index + 1}`} loading="lazy" />)}</div></section>
+    <section class="how-to section"><p class="eyebrow">Así de fácil</p><h2>Cómo hacer tu pedido</h2><ol><li>Elige tus favoritos.</li><li>Personaliza tu pedido.</li><li>Envíanos tu solicitud por WhatsApp.</li><li>Confirma los detalles con nosotros.</li></ol><a class="button button-dark" href="#arma">Comenzar pedido</a></section>
+    <section class="social section"><div class="section-intro split"><div><p class="eyebrow">Fotos de nuestros productos</p><h2>EL MUNDO DE<br /><em>MORA MORA.</em></h2><p>Nuevos antojos, momentos y mucho sabor.</p></div><a class="social-link" href={business.instagram} target="_blank" rel="noreferrer" aria-label="Seguir a Mora Mora en Instagram"><span>Síguenos en Instagram</span></a></div><div class="social-grid">{socialImages.map((image, index) => <img src={image} alt={`Fotografía de producto Mora Mora ${index + 1}`} width="400" height="400" loading="lazy" decoding="async" />)}</div></section>
+    <section class="faq section"><p class="eyebrow">Estamos para ayudarte</p><h2>Preguntas frecuentes</h2><details><summary>¿Cómo hago un pedido?</summary><p>Elige tus productos, agrégalos al carrito y envía tu solicitud por WhatsApp. Confirma los detalles con nosotros.</p></details><details><summary>¿Puedo pedir para un evento?</summary><p>Sí. Puedes consultar las opciones de mayoreo a partir de {business.wholesaleMinimum} piezas de manzana.</p></details><details><summary>¿Mi pedido queda confirmado al enviarlo?</summary><p>La solicitud se revisa por WhatsApp. El precio, la disponibilidad y la fecha deben confirmarse con Mora Mora.</p></details></section>
     
     <section class="contact section" id="contacto"><div><p class="eyebrow">Pasa por una</p><h2>NOS VEMOS<br /><em>EN HIDALGO.</em></h2></div><div class="contact-info"><a class="address-link" href={mapLink} target="_blank" rel="noopener noreferrer">{business.address}<br />{business.city} ↗</a><p>{business.hours}</p><a class="button button-red" href={whatsappLink} target="_blank" rel="noopener noreferrer">Pedir por WhatsApp <span>↗</span></a></div><div class="contact-map"><iframe title="Mapa con pin de Mora Mora" src={mapEmbedUrl} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="map-link" href={mapLink} target="_blank" rel="noopener noreferrer">Abrir ubicación con pin en Google Maps ↗</a></div></section>
 
@@ -97,7 +97,9 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
   .family img, .product-image img { mix-blend-mode: normal; }
   .family:hover img { transform: translateX(-50%) scale(1.03); }
   .product:hover img { transform: scale(1.05) rotate(3deg); }
-  .summary-apple img { transform: none; object-position: center; }
+  .summary-apple img { transform: none; object-position: center 35%; }
+  .summary-apple.summary-seasonal { height: auto; background: #faede0; }
+  .summary-apple.summary-seasonal img { display: block; width: 100%; height: auto; object-fit: contain; }
   .manifesto-stamp { position: relative; left: auto; right: auto; top: auto; margin: 0 0 36px auto; }
   .social-grid img { filter: saturate(.82); }
   .social-link { display: inline-flex; align-items: center; gap: 11px; padding: 12px 15px; border: 1px solid var(--ink); font: .68rem 'DM Mono', monospace; text-transform: uppercase; transition: background .2s, color .2s; }
@@ -172,11 +174,12 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
   import { trackAnonymousEvent } from '../lib/analytics.js';
   startSnowfall(document.querySelector('.snow-canvas'));
   import { getGrapeProduct } from '../data/orderProducts.js';
-  import { getItemPrice as applePrice, getOrderTotal as calculateTotal, buildWhatsAppMessage, validateConfiguredItem } from '../lib/order.js';
+  import { getItemPrice as applePrice, getOrderTotal as calculateTotal, buildWhatsAppMessage, validateConfiguredItem, restoreOrder } from '../lib/order.js';
 
   const flavorData = { chamoy: ['Miguelito', 'Tajin', 'Sandia', 'Mango', 'Fresa', 'Uva', 'Mora Azul', 'Pepino'], chocolate: ['Blanco', 'Obscuro'] };
   const additionalToppingData = { chamoy: ['Gomitas', 'Skwinkles'], chocolate: ['Chispas de chocolate', 'Coco'] };
   const state = { productId: 'apple', base: 'chamoy', flavor: 'Miguelito', toppings: [], quantity: 1, items: [] };
+  try { state.items = restoreOrder(JSON.parse(localStorage.getItem('mora-order-v1') || '[]')); } catch { state.items = []; }
   const toppingWrap = document.querySelector('#toppings');
   const flavorWrap = document.querySelector('#flavors');
   const quantity = document.querySelector('#quantity');
@@ -187,6 +190,7 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
   function syncBaseButtons() {
     document.querySelectorAll('[data-choice="base"]').forEach((button) => {
       button.classList.toggle('selected', button.dataset.value === state.base);
+      button.setAttribute('aria-pressed', String(button.dataset.value === state.base));
     });
   }
 
@@ -198,7 +202,7 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
     state.flavor = product ? product.flavors[0] : flavorData[state.base][0];
     state.toppings = [];
     state.quantity = 1;
-    document.querySelectorAll('[data-choice="product"]').forEach((button) => button.classList.toggle('selected', button.dataset.value === id));
+    document.querySelectorAll('[data-choice="product"]').forEach((button) => { button.classList.toggle('selected', button.dataset.value === id); button.setAttribute('aria-pressed', String(button.dataset.value === id)); });
     document.querySelectorAll('.apple-option').forEach((step) => { step.hidden = !!product; });
     const details = document.querySelector('#product-details');
     details.hidden = !product;
@@ -234,20 +238,33 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
 
   function updateSummary() {
     const total = getOrderTotal();
-    summaryItems.innerHTML = state.items.length ? state.items.map((item) => {
+    summaryItems.innerHTML = state.items.length ? state.items.map((item, index) => {
       const description = describeItem(item);
       const itemTotal = item.productId === 'apple' ? getItemPrice(item.base, item.toppings) * item.quantity : validateConfiguredItem(item).price * item.quantity;
-      return `<div class="summary-item"><strong>${description.name}</strong><span>${description.detail}</span><span>${formatMoney(itemTotal)}</span></div>`;
-    }).join('') : '<p class="summary-empty">Tu carrito está vacío.<br />Agrega una combinación para continuar.</p>';
+      return `<div class="summary-item"><strong>${description.name}</strong><span>${description.detail}</span><span>${formatMoney(itemTotal / item.quantity)} por pieza · ${formatMoney(itemTotal)}</span><div class="item-actions"><button type="button" data-item-action="decrease" data-index="${index}" aria-label="Disminuir cantidad del producto ${index + 1}">−</button><button type="button" data-item-action="increase" data-index="${index}" aria-label="Aumentar cantidad del producto ${index + 1}">+</button><button type="button" data-item-action="remove" data-index="${index}" aria-label="Quitar producto ${index + 1}">Quitar</button></div></div>`;
+    }).join('') : '<div class="summary-empty"><svg aria-hidden="true" viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 16c-8-6-16 1-13 12 2 8 6 12 10 10 2-1 4-1 6 0 4 2 8-2 10-10 3-11-5-18-13-12Z"/><path d="M24 16c0-5 2-9 7-10M24 13c-4-4-7-4-9-3"/></svg><strong>Todavía no hay antojos.</strong><span>Elige tus favoritos y comienza a armar tu pedido.</span></div>';
     summaryTotal.textContent = state.items.length ? formatMoney(total) : 'Por confirmar';
     document.querySelector('#order-button').disabled = state.items.length === 0;
     quantity.textContent = state.quantity;
+    try { localStorage.setItem('mora-order-v1', JSON.stringify(state.items)); } catch { /* Storage may be unavailable. */ }
   }
+
+  summaryItems.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-item-action]');
+    if (!button) return;
+    const index = Number(button.dataset.index);
+    const item = state.items[index];
+    if (!item) return;
+    if (button.dataset.itemAction === 'remove') state.items.splice(index, 1);
+    if (button.dataset.itemAction === 'increase') item.quantity = Math.min(100, item.quantity + 1);
+    if (button.dataset.itemAction === 'decrease') item.quantity = Math.max(1, item.quantity - 1);
+    updateSummary();
+  });
 
   function renderOptions() {
     const base = state.base;
     const availableFlavors = getGrapeProduct(state.productId)?.flavors ?? flavorData[base];
-    const flavorButtons = availableFlavors.map((item) => `<button class="choice flavor-choice ${state.flavor === item ? 'selected' : ''}" data-choice="flavor" data-value="${item}">${item}</button>`).join('');
+    const flavorButtons = availableFlavors.map((item) => `<button class="choice flavor-choice ${state.flavor === item ? 'selected' : ''}" data-choice="flavor" data-value="${item}" aria-pressed="${state.flavor === item}">${item}</button>`).join('');
     const toppingButtons = additionalToppingData[base].map((item) => {
       const checked = state.toppings.includes(item);
       return `<label class="choice topping-choice ${checked ? 'selected' : ''}"><input type="checkbox" data-choice="additionalTopping" value="${item}" ${checked ? 'checked' : ''} /> <span>${item}</span></label>`;
@@ -280,8 +297,9 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
 
     if (choice === 'flavor') {
       state.flavor = button.dataset.value;
-      button.parentElement.querySelectorAll('[data-choice]').forEach((item) => item.classList.remove('selected'));
+      button.parentElement.querySelectorAll('[data-choice]').forEach((item) => { item.classList.remove('selected'); item.setAttribute('aria-pressed', 'false'); });
       button.classList.add('selected');
+      button.setAttribute('aria-pressed', 'true');
       updateSummary();
       return;
     }
@@ -352,8 +370,35 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
   document.querySelectorAll('[data-campaign-event]').forEach((link) => link.addEventListener('click', () => trackAnonymousEvent(link.dataset.campaignEvent)));
   document.querySelectorAll('a[href="#arma"]').forEach((link) => link.addEventListener('click', () => { if (document.querySelector('main').dataset.seasonal) trackAnonymousEvent('christmas_order_started'); }));
   document.querySelector('.social-link').addEventListener('click', () => trackAnonymousEvent('instagram_profile_click'));
+  // Enable only after Meta authorization and the live feed have been verified.
+  const instagramFeedEnabled = false;
+  if (instagramFeedEnabled) fetch('/api/instagram').then((response) => response.ok ? response.json() : null).then((data) => {
+    if (!Array.isArray(data?.posts) || !data.posts.length) return;
+    const grid = document.querySelector('.social-grid');
+    const nodes = data.posts.slice(0, 6).flatMap((post) => {
+      try {
+        const linkUrl = new URL(post.permalink);
+        const imageUrl = new URL(post.imageUrl);
+        if (linkUrl.protocol !== 'https:' || !['instagram.com', 'www.instagram.com'].includes(linkUrl.hostname) || imageUrl.protocol !== 'https:') return [];
+        const link = document.createElement('a');
+        link.href = linkUrl.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', post.caption ? `Ver publicación de Instagram: ${post.caption.slice(0, 100)}` : 'Ver publicación de Mora Mora en Instagram');
+        const image = document.createElement('img');
+        image.src = imageUrl.href; image.alt = post.caption?.slice(0, 150) || 'Publicación de Mora Mora en Instagram';
+        image.width = 400; image.height = 400; image.loading = 'lazy'; image.decoding = 'async';
+        link.appendChild(image);
+        return [link];
+      } catch { return []; }
+    });
+    if (nodes.length) {
+      grid.replaceChildren(...nodes);
+      const label = document.querySelector('.social .eyebrow');
+      if (label) label.textContent = 'Publicaciones de Instagram';
+    }
+  }).catch(() => {});
   document.querySelector('.contact-info .button-red').addEventListener('click', () => trackAnonymousEvent('whatsapp_contact_click'));
   document.querySelector('.menu-button').addEventListener('click', (event) => { const button = event.currentTarget; const open = button.getAttribute('aria-expanded') === 'true'; const nextOpen = !open; button.setAttribute('aria-expanded', String(nextOpen)); button.setAttribute('aria-label', nextOpen ? 'Cerrar menu' : 'Abrir menu'); document.querySelector('.site-header nav').classList.toggle('mobile-open', nextOpen); });
+  selectProduct('apple');
   renderOptions();
   syncBaseButtons();
   updateSummary();
@@ -365,6 +410,52 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
   .grape-feature { background: #faede0; color: #382014; }
   .grape-feature h2 { font: 400 clamp(2.8rem, 5vw, 5rem)/1.05 Georgia, serif; margin: 0 0 20px; }
   .grape-feature p { line-height: 1.5; }
+  .item-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .item-actions button { min-width: 44px; min-height: 44px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  .how-to { background: var(--cream); color: var(--ink); }
+  .how-to h2, .faq h2 { font: 400 clamp(2.5rem, 5vw, 5rem)/1.05 Georgia, serif; margin: 0 0 32px; }
+  .how-to ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-left: 1.4rem; margin: 0 0 35px; line-height: 1.5; }
+  .faq details { border-top: 1px solid var(--line); padding: 18px 0; max-width: 800px; }
+  .faq summary { cursor: pointer; min-height: 44px; font-size: 1.1rem; }
+  .faq p { max-width: 650px; line-height: 1.6; }
+  .social-grid img:nth-child(n) { transform: none; }
+  :global(a:focus-visible), :global(button:focus-visible), :global(input:focus-visible), :global(select:focus-visible), :global(summary:focus-visible) { outline: 3px solid #c69a50; outline-offset: 3px; }
+  @media (max-width: 760px) { .how-to ol { grid-template-columns: 1fr 1fr; } .social-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+
+<style>
+  .family-red img { width: 68%; height: 72%; top: 7%; object-fit: cover; object-position: center 35%; border-radius: 8px; box-shadow: 0 12px 30px rgba(56, 32, 20, .18); }
+  .family-red:hover img { transform: translateX(-50%) scale(1.02); }
+  @media (max-width: 760px) { .family-red img { width: 70%; height: 68%; top: 8%; } }
+</style>
+
+<style>
+  .christmas-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #faede0; color: #382014; }
+  .christmas-feature-art { min-width: 0; }
+  .christmas-feature-art img { display: block; width: 100%; height: 100%; object-fit: contain; background: #faede0; }
+  .christmas-feature-copy { align-self: center; padding: clamp(50px, 8vw, 120px); }
+  .christmas-feature-copy h2 { max-width: 12ch; margin: 0 0 24px; font: 400 clamp(3rem, 5vw, 5.5rem)/1 Georgia, serif; letter-spacing: -.04em; }
+  .christmas-feature-copy > p:not(.eyebrow) { max-width: 30rem; line-height: 1.6; }
+  .christmas-feature-copy .button { margin-top: 15px; }
+  .christmas-feature-copy .christmas-feature-occasions { margin-top: 30px; color: #284c35; font-size: .9rem; }
+  main[data-seasonal="christmas"] .builder { background: #faede0; color: #382014; }
+  main[data-seasonal="christmas"] .builder-heading h2 em { color: #a51d2d; }
+  main[data-seasonal="christmas"] .builder .step { border-color: rgba(56, 32, 20, .22); }
+  main[data-seasonal="christmas"] .builder .step > span { color: #a51d2d; }
+  main[data-seasonal="christmas"] .builder .step label, .checkout-details label { display: block; margin-bottom: 12px; font: 600 1rem/1.4 'Space Grotesk', sans-serif; }
+  main[data-seasonal="christmas"] .builder :global(.choice) { min-height: 44px; color: #382014; background: transparent; border: 1px solid #8d766a; }
+  main[data-seasonal="christmas"] .builder :global(.choice.selected), main[data-seasonal="christmas"] .builder :global(.choice:hover) { background: #284c35; border-color: #284c35; color: #fff; }
+  main[data-seasonal="christmas"] .quantity button { min-width: 44px; min-height: 44px; color: #382014; border-color: #8d766a; }
+  main[data-seasonal="christmas"] .order-summary { background: #fffaf5; border: 1px solid rgba(56, 32, 20, .2); color: #382014; }
+  .checkout-details { display: grid; gap: 10px; margin: 20px 0; }
+  .checkout-details input, .checkout-details select { width: 100%; min-height: 44px; padding: 10px 12px; color: #382014; background: #fff; border: 1px solid #8d766a; font: inherit; color-scheme: light; }
+  .checkout-details .seasonal-fields input, .checkout-details .seasonal-fields select { color: #382014; border-color: #8d766a; background: #fff; color-scheme: light; }
+  .order-summary :global(.summary-empty) { display: grid; justify-items: start; gap: 8px; margin: 20px 0; color: #382014; font: 1rem/1.5 'Space Grotesk', sans-serif; text-transform: none; }
+  .order-summary :global(.summary-empty svg) { color: #a51d2d; }
+  .order-summary :global(.summary-empty span) { font-size: .9rem; }
+  .order-summary :global(.item-actions) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .order-summary :global(.item-actions button) { min-width: 44px; min-height: 44px; padding: 8px; border: 1px solid #8d766a; background: #fff; color: #382014; cursor: pointer; }
+  @media (max-width: 760px) { .christmas-feature { grid-template-columns: 1fr; } .christmas-feature-copy { padding: 50px 7vw 65px; } }
 </style>
 
 <style>
