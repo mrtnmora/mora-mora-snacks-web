@@ -24,7 +24,8 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
 ---
 
 <Layout>
-  <main data-whatsapp={business.whatsapp}>
+  <main data-whatsapp={business.whatsapp} data-seasonal={campaign.enabled ? 'christmas' : undefined}>
+    {campaign.enabled && <div class="snowfall" aria-hidden="true"><canvas class="snow-canvas"></canvas></div>}
     <header class="site-header">
       <a class="logo" href="#inicio" aria-label="Mora Mora, inicio">MORA<span>MORA</span></a>
       <nav aria-label="Navegacion principal">
@@ -45,7 +46,7 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
       <div class="section-intro"><p class="eyebrow">Dos formas de caer</p><h2>¿De qué<br /><em>se te antoja?</em></h2><p>La base es tu mood. El topping, tu firma.</p></div>
       <div class="family-grid">
         <a class="family family-red" href="#arma" data-base="chamoy"><span class="family-label">&nbsp;</span><img src="/images/apple-03.webp" alt="Manzana preparada con chamoy" loading="lazy" decoding="async" /><strong>Picosita.<br />Acida.<br />Adictiva.</strong><span class="arrow">↗</span></a>
-        <a class="family family-green" href="#arma" data-base="chocolate"><span class="family-label">&nbsp;</span><img src="/images/apple-09.webp" alt="Manzana cubierta de chocolate y toppings" loading="lazy" decoding="async" /><strong>Dulce.<br />Crunchy.<br />Tuya.</strong><span class="arrow">↗</span></a>
+        <a class="family family-green" href="#arma" data-base="chocolate"><span class="family-label">&nbsp;</span><img src="/images/apple-25.webp" alt="Manzana cubierta de chocolate con chispas" loading="lazy" decoding="async" /><strong>Dulce.<br />Crunchy.<br />Tuya.</strong><span class="arrow">↗</span></a>
       </div>
     </section>
     <section class="catalog section" id="catalogo"><div class="section-intro split"><div><p class="eyebrow">Fotos reales de Mora Mora</p><h2>TODO EL<br /><em>ANTOJO.</em></h2></div><p>Da clic o toca una foto para conocer el sabor.</p></div><div class="catalog-grid">{catalogItems.map((item, index) => <details class={index === 0 ? 'catalog-card catalog-card-first' : 'catalog-card'}><summary><img src={item.image} alt={`Manzana Mora Mora sabor ${item.name}`} loading="lazy" /><span>{item.name}</span></summary><p>{item.description}</p></details>)}</div></section>
@@ -167,7 +168,9 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
 </style>
 
 <script>
+  import { startSnowfall } from '../lib/snowfall.js';
   import { trackAnonymousEvent } from '../lib/analytics.js';
+  startSnowfall(document.querySelector('.snow-canvas'));
   import { getGrapeProduct } from '../data/orderProducts.js';
   import { getItemPrice as applePrice, getOrderTotal as calculateTotal, buildWhatsAppMessage, validateConfiguredItem } from '../lib/order.js';
 
@@ -341,6 +344,10 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
   });
   document.querySelector('#wholesale-button').addEventListener('click', (event) => { event.preventDefault(); trackAnonymousEvent('wholesale_quote_click'); if (document.querySelector('main').dataset.seasonal) trackAnonymousEvent('christmas_wholesale_click'); const whatsappNumber = document.querySelector('main').dataset.whatsapp; window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola Mora Mora, quiero cotizar un pedido de mayoreo.')}`, '_blank', 'noopener,noreferrer'); });
   document.querySelectorAll('[data-product-link]').forEach((link) => link.addEventListener('click', () => selectProduct(link.dataset.productLink)));
+  document.querySelectorAll('.family[data-base]').forEach((link) => link.addEventListener('click', () => {
+    selectProduct('apple');
+    document.querySelector(`[data-choice="base"][data-value="${link.dataset.base}"]`)?.click();
+  }));
   document.querySelectorAll('[data-occasion]').forEach((link) => link.addEventListener('click', () => { const field = document.querySelector('#occasion'); if (field) field.value = link.dataset.occasion; }));
   document.querySelectorAll('[data-campaign-event]').forEach((link) => link.addEventListener('click', () => trackAnonymousEvent(link.dataset.campaignEvent)));
   document.querySelectorAll('a[href="#arma"]').forEach((link) => link.addEventListener('click', () => { if (document.querySelector('main').dataset.seasonal) trackAnonymousEvent('christmas_order_started'); }));
@@ -358,6 +365,14 @@ const whatsappLink = `https://wa.me/${business.whatsapp}`;
   .grape-feature { background: #faede0; color: #382014; }
   .grape-feature h2 { font: 400 clamp(2.8rem, 5vw, 5rem)/1.05 Georgia, serif; margin: 0 0 20px; }
   .grape-feature p { line-height: 1.5; }
+</style>
+
+<style>
+  main[data-seasonal="christmas"] { position: relative; }
+  .snowfall { position: absolute; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+  .snow-canvas { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
+  .snowfall::after { content: ''; position: absolute; inset: auto 0 0; height: 30px; background: radial-gradient(ellipse 55px 14px at 50% 100%, #fffaf3 98%, transparent 100%) 0 0 / 95px 30px repeat-x, linear-gradient(to top, #fffaf3 0 7px, transparent 7px); opacity: .9; }
+  @media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }
 </style>
 <style is:global>
 main[data-seasonal="christmas"]{--ink:#382014;--cream:#faede0;--red:#a51d2d;--green:#284c35;--acid:#e4d4bc;--line:rgba(56,32,20,.22);background:var(--cream);color:var(--ink)}.announcement{min-height:34px;padding:8px 5%;display:flex;justify-content:center;gap:18px;background:#284c35;color:#fff;font-size:.78rem;text-align:center}.announcement a{text-decoration:underline;text-underline-offset:3px}.christmas-hero{min-height:640px;grid-template-columns:48% 52%}.christmas-hero .hero-copy{padding:clamp(80px,12vw,160px) 6vw 90px 8vw}.christmas-hero h1{font:400 clamp(3.8rem,6.5vw,7.5rem)/.98 Georgia,serif;letter-spacing:-.05em;margin:0 0 28px;max-width:700px}.christmas-hero .hero-line{font:400 1.12rem/1.6 'Space Grotesk',sans-serif;transform:none;max-width:480px}.hero-actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap}.text-link{font-size:.85rem;border-bottom:1px solid;padding:8px 0}.christmas-hero .hero-art{clip-path:none;background:#e6d2bc;overflow:hidden}.christmas-hero .hero-art img{width:100%!important;height:100%!important;max-width:none;object-fit:contain;border-radius:0;transform:none;filter:none;animation:none}.hero-caption{position:absolute;bottom:28px;right:28px;background:#faede0;padding:12px 16px;font:.7rem 'DM Mono',monospace;text-transform:uppercase}.hero-caption span{color:#a51d2d;margin-left:12px}.occasions{background:#faede0}.occasion-intro{max-width:760px}.occasion-intro h2,.advance h2{font:400 clamp(3rem,6vw,6rem)/1 Georgia,serif;letter-spacing:-.04em;margin:0}.occasion-intro h2 em{color:#a51d2d}.occasion-intro>p:last-child{max-width:550px;line-height:1.6}.occasion-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:65px}.occasion-grid article{border-top:1px solid #a51d2d;padding-top:20px}.occasion-grid article>span{color:#c69a50}.occasion-grid h3{font:400 1.6rem Georgia,serif}.occasion-grid p{line-height:1.5;min-height:3em}.occasion-grid a{font-size:.85rem;text-decoration:underline;text-underline-offset:4px}.advance{background:#284c35;color:#faede0;text-align:center;padding:100px 7%}.advance h2{max-width:800px;margin:auto}.advance p:not(.eyebrow){max-width:550px;margin:25px auto 30px;line-height:1.6}.advance .button{background:#faede0;color:#382014;border-color:#faede0}.advance small{display:block;margin-top:18px}.seasonal-fields select,.seasonal-fields input{display:block;width:100%;max-width:360px;margin:10px 0 20px;padding:12px;background:transparent;color:inherit;border:1px solid #faede080;font:inherit}.seasonal-fields select option{color:#382014}.seasonal-fields small{display:block;line-height:1.5}.seasonal-fields input{color-scheme:dark}main[data-seasonal="christmas"] .wholesale{background:#284c35;color:#faede0}main[data-seasonal="christmas"] .wholesale h2 em{color:#e7c28d}main[data-seasonal="christmas"] .wholesale .button{background:#faede0;color:#382014}main[data-seasonal="christmas"] .family-green{color:#fff}main[data-seasonal="christmas"] .builder-heading h2 em{color:#e7c28d}@media(max-width:760px){.announcement{font-size:.7rem;gap:8px;flex-wrap:wrap}.christmas-hero{min-height:0;display:flex;flex-direction:column}.christmas-hero .hero-copy{padding:65px 7% 45px}.christmas-hero h1{font-size:clamp(3.4rem,13vw,5rem)}.christmas-hero .hero-art{position:relative;right:auto;bottom:auto;width:100%;height:auto;aspect-ratio:1/1;clip-path:none}.christmas-hero .hero-art img{height:100%!important;width:100%!important}.occasion-grid{grid-template-columns:1fr 1fr;gap:30px 18px;margin-top:45px}.occasion-grid h3{font-size:1.3rem}.occasion-grid p{min-height:0}.advance{padding:75px 7%}}
